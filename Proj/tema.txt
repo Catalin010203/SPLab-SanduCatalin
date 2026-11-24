@@ -1,0 +1,8 @@
+GreenNest – Plant Care Manager
+
+GreenNest este o aplicație web pentru organizarea unei grădini și urmărirea îngrijirii plantelor.
+Datele sunt organizate ierarhic: o grădină conține plante, iar fiecare plantă are un jurnal de activități de îngrijire.
+
+Utilizatorul poate adăuga și vizualiza grădini, plante și activități precum udarea, fertilizarea sau tunderea.
+Fiecare plantă are nume, specie, loc și stare de sănătate; fiecare activitate are tip, dată și notițe.
+Aplicația afișează și un rezumat cu numărul plantelor și activitățile recente sau care urmează.
