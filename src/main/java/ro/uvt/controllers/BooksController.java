@@ -11,6 +11,7 @@ import ro.uvt.Services.BookService;
 import ro.uvt.persistence.BooksRepositoryAdapter;
 import ro.uvt.execution.AsyncRequestService;
 import ro.uvt.execution.CommandExecutor;
+import ro.uvt.observer.Subject;
 
 import java.util.List;
 import java.util.Map;
@@ -23,17 +24,20 @@ public class BooksController {
     private final BookService booksService;
     private final AsyncRequestService asyncRequestService;
     private final CommandExecutor commandExecutor;
+    private final Subject allBookSubject;
 
     public BooksController(
             BookService booksService,
             AsyncRequestService asyncRequestService,
             CommandExecutor commandExecutor,
-            BooksRepositoryAdapter booksRepositoryAdapter
+            BooksRepositoryAdapter booksRepositoryAdapter,
+            Subject allBookSubject
     ) {
         this.booksService = booksService;
         this.asyncRequestService = asyncRequestService;
         this.commandExecutor = commandExecutor;
         this.commandContext = new CommandContext(booksRepositoryAdapter);
+        this.allBookSubject = allBookSubject;
     }
 
     @GetMapping
@@ -61,7 +65,7 @@ public class BooksController {
             @RequestBody Book book
     ) {
         String requestId = asyncRequestService.submit(
-                new CreateBookCommand(commandContext, book)
+                new CreateBookCommand(commandContext, book, allBookSubject)
         );
 
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(
