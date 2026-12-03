@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Autentificare | GreenNest</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+<main class="auth-shell">
+    <section class="brand-panel">
+        <a class="brand" th:href="@{/}"><span class="brand-mark">G</span><span>GreenNest</span></a>
+        <div class="brand-copy">
+            <p class="eyebrow">Grădina ta, într-un singur loc</p>
+            <h1>Mai multă grijă.<br>Mai multă verdeață.</h1>
+            <p>Organizează-ți plantele și ține evidența îngrijirii lor.</p>
+        </div>
+        <div class="plant-art" aria-hidden="true"><span class="leaf leaf-one"></span><span class="leaf leaf-two"></span><span class="leaf leaf-three"></span><span class="pot"></span></div>
+    </section>
+    <section class="form-panel">
+        <div class="form-wrap">
+            <p class="eyebrow">Bine ai revenit</p>
+            <h2>Intră în cont</h2>
+            <p class="form-intro">Introdu datele contului tău GreenNest.</p>
+            <div class="notice notice-error" th:if="${param.error}">Emailul sau parola nu sunt corecte.</div>
+            <div class="notice notice-success" th:if="${param.registered}">Contul a fost creat. Te poți autentifica acum.</div>
+            <div class="notice notice-success" th:if="${param.logout}">Ai ieșit din cont.</div>
+            <form th:action="@{/login}" method="post" class="auth-form">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="nume@exemplu.ro" required autofocus>
+                <label for="password">Parolă</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Parola ta" required>
+                <button class="primary-button" type="submit">Autentificare</button>
+            </form>
+            <p class="switch-link">Nu ai cont? <a th:href="@{/register}">Creează unul</a></p>
+        </div>
+    </section>
+</main>
+</body>
+</html>

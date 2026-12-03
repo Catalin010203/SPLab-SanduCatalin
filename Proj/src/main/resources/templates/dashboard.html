@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contul meu | GreenNest</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body class="dashboard-page">
+<header class="dashboard-header">
+    <a class="brand" th:href="@{/dashboard}"><span class="brand-mark">G</span><span>GreenNest</span></a>
+    <form th:action="@{/logout}" method="post"><button class="logout-button" type="submit">Ieși din cont</button></form>
+</header>
+<main class="dashboard-content">
+    <p class="eyebrow">Contul tău</p>
+    <h1>Bine ai venit, <span th:text="${name}">utilizator</span>!</h1>
+    <p class="form-intro">Ești autentificat cu <strong th:text="${email}">email</strong>.</p>
+    <section class="welcome-card"><span class="welcome-icon" aria-hidden="true">✿</span><div><h2>Contul GreenNest este pregătit</h2><p>În pasul următor adăugăm grădinile și plantele tale.</p></div></section>
+</main>
+</body>
+</html>

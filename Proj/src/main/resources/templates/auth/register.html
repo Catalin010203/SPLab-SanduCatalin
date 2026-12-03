@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Creare cont | GreenNest</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+<main class="auth-shell">
+    <section class="brand-panel">
+        <a class="brand" th:href="@{/}"><span class="brand-mark">G</span><span>GreenNest</span></a>
+        <div class="brand-copy">
+            <p class="eyebrow">Începe să-ți organizezi grădina</p>
+            <h1>Un loc pentru<br>fiecare plantă.</h1>
+            <p>Creează-ți contul și construiește-ți grădina digitală.</p>
+        </div>
+        <div class="plant-art" aria-hidden="true"><span class="leaf leaf-one"></span><span class="leaf leaf-two"></span><span class="leaf leaf-three"></span><span class="pot"></span></div>
+    </section>
+    <section class="form-panel">
+        <div class="form-wrap">
+            <p class="eyebrow">Cont nou</p>
+            <h2>Creează un cont</h2>
+            <p class="form-intro">Completează datele de mai jos pentru a începe.</p>
+            <form th:action="@{/register}" th:object="${form}" method="post" class="auth-form">
+                <label for="name">Nume</label>
+                <input id="name" type="text" th:field="*{name}" autocomplete="name" placeholder="Numele tău" required>
+                <small class="field-error" th:errors="*{name}"></small>
+                <label for="email">Email</label>
+                <input id="email" type="email" th:field="*{email}" autocomplete="email" placeholder="nume@exemplu.ro" required>
+                <small class="field-error" th:errors="*{email}"></small>
+                <label for="password">Parolă</label>
+                <input id="password" type="password" th:field="*{password}" autocomplete="new-password" placeholder="Minimum 8 caractere" required>
+                <small class="field-error" th:errors="*{password}"></small>
+                <label for="confirmPassword">Confirmă parola</label>
+                <input id="confirmPassword" type="password" th:field="*{confirmPassword}" autocomplete="new-password" placeholder="Introdu parola din nou" required>
+                <small class="field-error" th:errors="*{confirmPassword}"></small>
+                <button class="primary-button" type="submit">Creează contul</button>
+            </form>
+            <p class="switch-link">Ai deja cont? <a th:href="@{/login}">Autentifică-te</a></p>
+        </div>
+    </section>
+</main>
+</body>
+</html>
