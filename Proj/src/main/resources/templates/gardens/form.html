@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${editing} ? 'Editează grădina | GreenNest' : 'Grădină nouă | GreenNest'">Grădină | GreenNest</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/garden.css}">
+</head>
+<body class="dashboard-page garden-page">
+<header class="dashboard-header home-header">
+    <a class="brand" th:href="@{/dashboard}" aria-label="GreenNest, pagina principală"><span class="brand-mark" aria-hidden="true">G</span><span>GreenNest</span></a>
+    <nav class="home-nav" aria-label="Navigare principală"><a th:href="@{/dashboard}">Acasă</a><a class="active" th:href="@{/gardens}">Grădini</a></nav>
+    <div class="home-account">
+        <span class="account-name" th:text="${accountEmail}">email</span>
+        <form th:action="@{/logout}" method="post"><button class="logout-button" type="submit">Ieși din cont</button></form>
+    </div>
+</header>
+<main class="garden-main garden-form-main">
+    <a class="garden-back-link" th:href="@{/gardens}">← Înapoi la grădini</a>
+    <section class="garden-form-card">
+        <p class="eyebrow" th:text="${editing} ? 'Actualizează spațiul verde' : 'Un nou spațiu verde'">Un nou spațiu verde</p>
+        <h1 th:text="${editing} ? 'Editează grădina' : 'Creează o grădină'">Creează o grădină</h1>
+        <p class="garden-intro">Numele și locația sunt obligatorii. Descrierea este opțională.</p>
+        <form class="garden-form" th:object="${form}" th:action="${editing} ? @{/gardens/{id}(id=${gardenId})} : @{/gardens}" method="post">
+            <label for="name">Numele grădinii</label>
+            <input id="name" type="text" th:field="*{name}" maxlength="100" required placeholder="Ex.: Grădina din curte">
+            <span class="garden-field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+            <label for="location">Locația</label>
+            <input id="location" type="text" th:field="*{location}" maxlength="120" required placeholder="Ex.: Balcon, curte, seră">
+            <span class="garden-field-error" th:if="${#fields.hasErrors('location')}" th:errors="*{location}"></span>
+            <label for="description">Descriere <span>(opțională)</span></label>
+            <textarea id="description" th:field="*{description}" maxlength="500" rows="4" placeholder="Adaugă detalii despre acest spațiu..."></textarea>
+            <span class="garden-field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+            <div class="garden-form-actions">
+                <a class="garden-cancel-link" th:href="@{/gardens}">Anulează</a>
+                <button class="garden-primary-button" type="submit" th:text="${editing} ? 'Salvează modificările' : 'Salvează grădina'">Salvează grădina</button>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

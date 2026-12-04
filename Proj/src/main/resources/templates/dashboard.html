@@ -10,24 +10,15 @@
 </head>
 <body class="dashboard-page home-page">
 <header class="dashboard-header home-header">
-    <a class="brand" th:href="@{/dashboard}" aria-label="GreenNest, pagina principală">
-        <span class="brand-mark" aria-hidden="true">G</span>
-        <span>GreenNest</span>
-    </a>
+    <a class="brand" th:href="@{/dashboard}" aria-label="GreenNest, pagina principală"><span class="brand-mark" aria-hidden="true">G</span><span>GreenNest</span></a>
     <nav class="home-nav" aria-label="Navigare principală">
-        <a class="active" href="#overview">Acasă</a>
-        <a href="#gradini">Grădini</a>
-        <a href="#plante">Plante</a>
-        <a href="#ingrijire">Îngrijire</a>
+        <a class="active" href="#overview">Acasă</a><a th:href="@{/gardens}">Grădini</a><a href="#plante">Plante</a><a href="#ingrijire">Îngrijire</a>
     </nav>
     <div class="home-account">
         <span class="account-name" th:text="${name}">Utilizator</span>
-        <form th:action="@{/logout}" method="post">
-            <button class="logout-button" type="submit">Ieși din cont</button>
-        </form>
+        <form th:action="@{/logout}" method="post"><button class="logout-button" type="submit">Ieși din cont</button></form>
     </div>
 </header>
-
 <main id="overview" class="home-main">
     <section class="home-hero">
         <div class="hero-copy">
@@ -36,68 +27,34 @@
             <p>Un spațiu simplu pentru grădinile tale și tot ce faci ca plantele să înflorească.</p>
             <a class="home-primary-link" href="#gradini">Explorează GreenNest <span aria-hidden="true">→</span></a>
         </div>
-        <div class="hero-illustration" aria-hidden="true">
-            <span class="sun-orbit"></span>
-            <span class="hero-leaf hero-leaf-one"></span>
-            <span class="hero-leaf hero-leaf-two"></span>
-            <span class="hero-leaf hero-leaf-three"></span>
-            <span class="hero-stem"></span>
-            <span class="hero-pot"></span>
-        </div>
-        <span class="hero-sparkle sparkle-one" aria-hidden="true">✦</span>
-        <span class="hero-sparkle sparkle-two" aria-hidden="true">✧</span>
+        <div class="hero-illustration" aria-hidden="true"><span class="sun-orbit"></span><span class="hero-leaf hero-leaf-one"></span><span class="hero-leaf hero-leaf-two"></span><span class="hero-leaf hero-leaf-three"></span><span class="hero-stem"></span><span class="hero-pot"></span></div>
+        <span class="hero-sparkle sparkle-one" aria-hidden="true">✦</span><span class="hero-sparkle sparkle-two" aria-hidden="true">✧</span>
     </section>
-
-    <section class="home-section" aria-labelledby="spaces-title">
+    <section id="gradini" class="home-section" aria-labelledby="spaces-title">
         <div class="section-heading">
-            <div>
-                <p class="eyebrow">Spațiul tău verde</p>
-                <h2 id="spaces-title">De unde vrei să începi?</h2>
-            </div>
+            <div><p class="eyebrow">Spațiul tău verde</p><h2 id="spaces-title">De unde vrei să începi?</h2></div>
             <p class="section-hint">Alege o zonă pentru a explora ce vei putea organiza.</p>
         </div>
         <div class="feature-grid">
-            <article id="gradini" class="feature-card garden-feature">
-                <div class="feature-topline">
-                    <span class="feature-icon" aria-hidden="true">⌂</span>
-                    <span class="feature-status">Următorul pas</span>
-                </div>
-                <h3>Grădinile mele</h3>
-                <p>Grupează plantele în grădini și organizează-ți spațiile verzi.</p>
-                <span class="feature-footer">Pregătim spațiul pentru grădina ta <span aria-hidden="true">↗</span></span>
+            <article class="feature-card garden-feature">
+                <div class="feature-topline"><span class="feature-icon" aria-hidden="true">⌂</span><span class="feature-status">Disponibil</span></div>
+                <h3>Grădinile mele</h3><p>Grupează plantele în grădini și organizează-ți spațiile verzi.</p>
+                <a class="feature-footer" th:href="@{/gardens}">Deschide grădinile <span aria-hidden="true">↗</span></a>
             </article>
             <article id="plante" class="feature-card plant-feature">
-                <div class="feature-topline">
-                    <span class="feature-icon" aria-hidden="true">❋</span>
-                    <span class="feature-status">În curând</span>
-                </div>
-                <h3>Plantele mele</h3>
-                <p>Păstrează pentru fiecare plantă specia, locul, fotografia și detaliile ei.</p>
+                <div class="feature-topline"><span class="feature-icon" aria-hidden="true">❋</span><span class="feature-status">În curând</span></div>
+                <h3>Plantele mele</h3><p>Păstrează pentru fiecare plantă specia, locul, fotografia și detaliile ei.</p>
                 <span class="feature-footer">Fiecare plantă, cu povestea ei <span aria-hidden="true">↗</span></span>
             </article>
             <article id="ingrijire" class="feature-card care-feature">
-                <div class="feature-topline">
-                    <span class="feature-icon" aria-hidden="true">◷</span>
-                    <span class="feature-status">În curând</span>
-                </div>
-                <h3>Jurnal de îngrijire</h3>
-                <p>Planifică udarea și notează activitățile făcute pentru plantele tale.</p>
+                <div class="feature-topline"><span class="feature-icon" aria-hidden="true">◷</span><span class="feature-status">În curând</span></div>
+                <h3>Jurnal de îngrijire</h3><p>Planifică udarea și notează activitățile făcute pentru plantele tale.</p>
                 <span class="feature-footer">Grija de azi, în jurnalul tău <span aria-hidden="true">↗</span></span>
             </article>
         </div>
     </section>
-
-    <section class="home-note" aria-label="Mesaj GreenNest">
-        <span class="note-mark" aria-hidden="true">✿</span>
-        <div>
-            <h2>Grădina ta crește pas cu pas.</h2>
-            <p>GreenNest este pregătit. În următoarea etapă adăugăm prima grădină și plantele tale.</p>
-        </div>
-    </section>
+    <section class="home-note" aria-label="Mesaj GreenNest"><span class="note-mark" aria-hidden="true">✿</span><div><h2>Grădina ta crește pas cu pas.</h2><p>Adaugă acum prima grădină. În următoarea etapă, o vom putea popula cu plantele tale.</p></div></section>
 </main>
-<footer class="home-footer">
-    <span>GreenNest</span>
-    <span>Un pic de grijă, în fiecare zi.</span>
-</footer>
+<footer class="home-footer"><span>GreenNest</span><span>Un pic de grijă, în fiecare zi.</span></footer>
 </body>
 </html>
