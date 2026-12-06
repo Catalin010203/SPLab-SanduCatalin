@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${plant.name} + ' | GreenNest'">Detalii plantă | GreenNest</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}"><link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/garden.css}"><link rel="stylesheet" th:href="@{/css/plant.css}">
+</head>
+<body class="dashboard-page garden-page plant-page">
+<header class="dashboard-header home-header">
+    <a class="brand" th:href="@{/dashboard}"><span class="brand-mark" aria-hidden="true">G</span><span>GreenNest</span></a>
+    <nav class="home-nav" aria-label="Navigare principală"><a th:href="@{/dashboard}">Acasă</a><a class="active" th:href="@{/gardens}">Grădini</a></nav>
+    <div class="home-account"><span class="account-name" th:text="${accountEmail}">email</span><form th:action="@{/logout}" method="post"><button class="logout-button" type="submit">Ieși din cont</button></form></div>
+</header>
+<main class="garden-main plant-detail-main">
+    <a class="garden-back-link" th:href="@{/gardens/{gardenId}/plants(gardenId=${garden.id})}">← Înapoi la plantele din grădină</a>
+    <article class="plant-detail-card">
+        <div class="plant-detail-photo" th:if="${plant.hasPhoto()}"><img th:src="@{/gardens/{gardenId}/plants/{plantId}/photo(gardenId=${garden.id},plantId=${plant.id})}" th:alt="'Fotografie: ' + ${plant.name}"></div>
+        <div class="plant-detail-photo plant-photo-placeholder" th:unless="${plant.hasPhoto()}" aria-hidden="true">❋</div>
+        <div class="plant-detail-content">
+            <p class="eyebrow" th:text="${garden.name}">Grădina mea</p>
+            <span class="plant-status" th:classappend="' status-' + ${#strings.toLowerCase(plant.healthStatus.name())}" th:text="${plant.healthStatus.displayName}">Sănătoasă</span>
+            <h1 th:text="${plant.name}">Numele plantei</h1><p class="plant-detail-species" th:text="${plant.species}">Specie</p>
+            <dl class="plant-facts">
+                <div><dt>Loc în grădină</dt><dd th:text="${plant.location}">Loc</dd></div>
+                <div><dt>Plantată sau cumpărată la</dt><dd th:text="${plant.plantedOrPurchasedOn}">Data</dd></div>
+            </dl>
+            <div class="plant-detail-actions">
+                <a class="garden-primary-button" th:href="@{/gardens/{gardenId}/plants/{plantId}/edit(gardenId=${garden.id},plantId=${plant.id})}">Editează planta</a>
+                <form th:action="@{/gardens/{gardenId}/plants/{plantId}/delete(gardenId=${garden.id},plantId=${plant.id})}" method="post"><button class="plant-delete-button" type="submit">Șterge planta</button></form>
+            </div>
+        </div>
+    </article>
+</main>
+</body>
+</html>

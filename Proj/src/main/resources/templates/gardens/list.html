@@ -1,41 +1,30 @@
 <!DOCTYPE html>
 <html lang="ro" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Grădinile mele | GreenNest</title>
-    <link rel="stylesheet" th:href="@{/css/auth.css}">
-    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
-    <link rel="stylesheet" th:href="@{/css/garden.css}">
+    <link rel="stylesheet" th:href="@{/css/auth.css}"><link rel="stylesheet" th:href="@{/css/dashboard.css}"><link rel="stylesheet" th:href="@{/css/garden.css}">
 </head>
 <body class="dashboard-page garden-page">
 <header class="dashboard-header home-header">
     <a class="brand" th:href="@{/dashboard}" aria-label="GreenNest, pagina principală"><span class="brand-mark" aria-hidden="true">G</span><span>GreenNest</span></a>
     <nav class="home-nav" aria-label="Navigare principală"><a th:href="@{/dashboard}">Acasă</a><a class="active" th:href="@{/gardens}">Grădini</a></nav>
-    <div class="home-account">
-        <span class="account-name" th:text="${accountEmail}">email</span>
-        <form th:action="@{/logout}" method="post"><button class="logout-button" type="submit">Ieși din cont</button></form>
-    </div>
+    <div class="home-account"><span class="account-name" th:text="${accountEmail}">email</span><form th:action="@{/logout}" method="post"><button class="logout-button" type="submit">Ieși din cont</button></form></div>
 </header>
 <main class="garden-main">
-    <section class="garden-heading">
-        <div><p class="eyebrow">Spațiile tale verzi</p><h1>Grădinile mele</h1><p class="garden-intro">Păstrează plantele organizate în locurile în care cresc.</p></div>
-        <a class="garden-primary-button" th:href="@{/gardens/new}"><span aria-hidden="true">＋</span> Adaugă o grădină</a>
-    </section>
+    <section class="garden-heading"><div><p class="eyebrow">Spațiile tale verzi</p><h1>Grădinile mele</h1><p class="garden-intro">Păstrează plantele organizate în locurile în care cresc.</p></div><a class="garden-primary-button" th:href="@{/gardens/new}"><span aria-hidden="true">＋</span> Adaugă o grădină</a></section>
     <section th:if="${#lists.isEmpty(gardens)}" class="garden-empty">
-        <div class="empty-illustration" aria-hidden="true"><span>✿</span></div>
-        <p class="eyebrow">Un început frumos</p><h2>Grădina ta începe aici</h2>
-        <p>Adaugă prima grădină și notează unde se află. Poți scrie și o descriere, dacă dorești.</p>
-        <a class="garden-primary-button" th:href="@{/gardens/new}">Creează prima grădină</a>
+        <div class="empty-illustration" aria-hidden="true"><span>✿</span></div><p class="eyebrow">Un început frumos</p><h2>Grădina ta începe aici</h2>
+        <p>Adaugă prima grădină și notează unde se află. Poți scrie și o descriere, dacă dorești.</p><a class="garden-primary-button" th:href="@{/gardens/new}">Creează prima grădină</a>
     </section>
     <section th:unless="${#lists.isEmpty(gardens)}" class="garden-grid" aria-label="Lista grădinilor">
         <article class="garden-card" th:each="garden : ${gardens}">
             <div class="garden-card-top"><span class="garden-card-icon" aria-hidden="true">⌂</span><span class="garden-label">Grădina mea</span></div>
-            <h2 th:text="${garden.name}">Grădină</h2>
-            <p class="garden-location"><span aria-hidden="true">⌖</span> <span th:text="${garden.location}">Locație</span></p>
+            <h2 th:text="${garden.name}">Grădină</h2><p class="garden-location"><span aria-hidden="true">⌖</span> <span th:text="${garden.location}">Locație</span></p>
             <p class="garden-description" th:if="${garden.description != null and !#strings.isEmpty(garden.description)}" th:text="${garden.description}">Descriere</p>
             <p class="garden-description garden-description-empty" th:unless="${garden.description != null and !#strings.isEmpty(garden.description)}">Fără descriere</p>
             <div class="garden-actions">
+                <a class="garden-plants-link" th:href="@{/gardens/{id}/plants(id=${garden.id})}">Vezi plante</a>
                 <a class="garden-edit-link" th:href="@{/gardens/{id}/edit(id=${garden.id})}">Editează</a>
                 <form th:action="@{/gardens/{id}/delete(id=${garden.id})}" method="post"><button class="garden-delete-button" type="submit">Șterge</button></form>
             </div>

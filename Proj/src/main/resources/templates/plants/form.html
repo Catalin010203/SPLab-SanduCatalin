@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${editing} ? 'Editează planta | GreenNest' : 'Plantă nouă | GreenNest'">Plantă | GreenNest</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}"><link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/garden.css}"><link rel="stylesheet" th:href="@{/css/plant.css}">
+</head>
+<body class="dashboard-page garden-page plant-page">
+<header class="dashboard-header home-header">
+    <a class="brand" th:href="@{/dashboard}"><span class="brand-mark" aria-hidden="true">G</span><span>GreenNest</span></a>
+    <nav class="home-nav" aria-label="Navigare principală"><a th:href="@{/dashboard}">Acasă</a><a class="active" th:href="@{/gardens}">Grădini</a></nav>
+    <div class="home-account"><span class="account-name" th:text="${accountEmail}">email</span><form th:action="@{/logout}" method="post"><button class="logout-button" type="submit">Ieși din cont</button></form></div>
+</header>
+<main class="garden-main plant-form-main">
+    <a class="garden-back-link" th:href="@{/gardens/{gardenId}/plants(gardenId=${garden.id})}">← Înapoi la plante</a>
+    <section class="garden-form-card plant-form-card">
+        <p class="eyebrow" th:text="${garden.name}">Grădina mea</p>
+        <h1 th:text="${editing} ? 'Editează planta' : 'Adaugă o plantă'">Adaugă o plantă</h1>
+        <p class="garden-intro">Completează detaliile plantei. Fotografia este opțională.</p>
+        <div class="plant-current-photo" th:if="${editing and plant != null and plant.hasPhoto()}">
+            <img th:src="@{/gardens/{gardenId}/plants/{plantId}/photo(gardenId=${garden.id},plantId=${plant.id})}" th:alt="'Fotografia actuală: ' + ${plant.name}"><span>Fotografia actuală</span>
+        </div>
+        <form class="garden-form" th:object="${form}" th:action="${editing} ? @{/gardens/{gardenId}/plants/{plantId}(gardenId=${garden.id},plantId=${plant.id})} : @{/gardens/{gardenId}/plants(gardenId=${garden.id})}" method="post" enctype="multipart/form-data">
+            <label for="name">Numele plantei</label><input id="name" type="text" th:field="*{name}" maxlength="100" required placeholder="Ex.: Monstera">
+            <span class="garden-field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+            <label for="species">Specie</label><input id="species" type="text" th:field="*{species}" maxlength="100" required placeholder="Ex.: Monstera deliciosa">
+            <span class="garden-field-error" th:if="${#fields.hasErrors('species')}" th:errors="*{species}"></span>
+            <label for="location">Locul în grădină</label><input id="location" type="text" th:field="*{location}" maxlength="120" required placeholder="Ex.: Pervazul de la nord">
+            <span class="garden-field-error" th:if="${#fields.hasErrors('location')}" th:errors="*{location}"></span>
+            <label for="healthStatus">Starea plantei</label>
+            <select id="healthStatus" th:field="*{healthStatus}" required><option value="">Alege starea</option><option th:each="status : ${healthStatuses}" th:value="${status}" th:text="${status.displayName}">Sănătoasă</option></select>
+            <span class="garden-field-error" th:if="${#fields.hasErrors('healthStatus')}" th:errors="*{healthStatus}"></span>
+            <label for="plantedOrPurchasedOn">Data plantării sau cumpărării</label><input id="plantedOrPurchasedOn" type="date" th:field="*{plantedOrPurchasedOn}" required>
+            <span class="garden-field-error" th:if="${#fields.hasErrors('plantedOrPurchasedOn')}" th:errors="*{plantedOrPurchasedOn}"></span>
+            <label for="photo">Fotografie <span>(JPG, PNG sau WEBP, maximum 5 MB)</span></label><input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+            <span class="garden-field-error" th:if="${#fields.hasErrors('photo')}" th:errors="*{photo}"></span>
+            <div class="garden-form-actions"><a class="garden-cancel-link" th:href="@{/gardens/{gardenId}/plants(gardenId=${garden.id})}">Anulează</a><button class="garden-primary-button" type="submit" th:text="${editing} ? 'Salvează modificările' : 'Salvează planta'">Salvează planta</button></div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+.plant-page{--plant-ink:#20382a}
+.plant-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plant-card{overflow:hidden;border:1px solid #e1e8df;border-radius:17px;background:#fff;box-shadow:0 12px 32px #23452b08}
+.plant-card-photo{display:grid;height:190px;place-items:center;overflow:hidden;background:linear-gradient(140deg,#e9f2e7,#dcebd8);color:#52835a;font-size:52px;text-decoration:none}
+.plant-card-photo img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.plant-card:hover .plant-card-photo img{transform:scale(1.035)}
+.plant-card-content{padding:18px 20px 20px}
+.plant-card-heading{display:flex;justify-content:flex-end}
+.plant-status{display:inline-flex;padding:6px 10px;border-radius:999px;background:#edf5eb;color:#3d7650;font-size:11px;font-weight:750}
+.status-needs_attention{background:#fff2df;color:#956329}
+.status-recovering{background:#edf0fa;color:#5d6395}
+.plant-card h2{margin:8px 0 3px;color:#20382a;font-size:20px;letter-spacing:-.03em}
+.plant-card h2 a{color:inherit;text-decoration:none}
+.plant-card h2 a:hover{color:#39774e}
+.plant-species{margin:0;color:#7a877d;font-size:13px;font-style:italic}
+.plant-location{display:flex;align-items:center;gap:7px;margin:14px 0;color:#53745b;font-size:13px;font-weight:650}
+.plant-details-link{display:flex;justify-content:space-between;margin-top:16px;padding-top:13px;border-top:1px solid #edf0eb;color:#376d48;font-size:13px;font-weight:700;text-decoration:none}
+.plant-details-link:hover{text-decoration:underline}
+.plant-form-card select{min-height:49px;padding:0 13px;border:1px solid #dce4dc;border-radius:10px;outline:none;background:white;color:#1d2b22;font:inherit}
+.plant-form-card select:focus{border-color:#57946a;box-shadow:0 0 0 3px #417e5021}
+.plant-form-card input[type=file]{padding:10px;background:#fbfcf9}
+.plant-current-photo{display:flex;align-items:center;gap:14px;margin:20px 0;padding:12px;border:1px solid #e5ebe3;border-radius:12px;color:#728076;font-size:13px}
+.plant-current-photo img{width:75px;height:65px;border-radius:8px;object-fit:cover}
+.plant-detail-main{max-width:950px}
+.plant-detail-card{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);overflow:hidden;border:1px solid #e1e8df;border-radius:21px;background:white;box-shadow:0 18px 48px #23452b0b}
+.plant-detail-photo{display:grid;min-height:440px;place-items:center;overflow:hidden;background:linear-gradient(140deg,#e9f2e7,#dcebd8);color:#52835a;font-size:74px}
+.plant-detail-photo img{width:100%;height:100%;min-height:440px;object-fit:cover}
+.plant-detail-content{padding:clamp(25px,5vw,46px)}
+.plant-detail-content>.eyebrow{margin-bottom:13px}
+.plant-detail-content h1{margin:13px 0 4px;color:#20382a;font-size:clamp(32px,4vw,46px);letter-spacing:-.05em}
+.plant-detail-species{margin:0;color:#7a877d;font-size:15px;font-style:italic}
+.plant-facts{margin:28px 0}
+.plant-facts div{padding:14px 0;border-bottom:1px solid #edf0eb}
+.plant-facts dt{margin-bottom:5px;color:#89948a;font-size:12px;font-weight:650}
+.plant-facts dd{margin:0;color:#34443a;font-size:15px;font-weight:650}
+.plant-detail-actions{display:flex;align-items:center;flex-wrap:wrap;gap:17px}
+.plant-detail-actions form{margin:0}
+.plant-delete-button{padding:0;border:0;background:none;color:#a34842;cursor:pointer;font:inherit;font-size:13px;font-weight:700}
+.plant-delete-button:hover{text-decoration:underline}
+@media(max-width:850px){.plant-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.plant-grid{grid-template-columns:1fr}.plant-card-photo{height:215px}.plant-detail-card{grid-template-columns:1fr}.plant-detail-photo,.plant-detail-photo img{min-height:280px;max-height:350px}.plant-detail-content{padding:24px}.plant-detail-actions{align-items:flex-start;flex-direction:column}}

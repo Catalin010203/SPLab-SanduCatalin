@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${garden.name} + ' | Plante | GreenNest'">Plante | GreenNest</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}"><link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/garden.css}"><link rel="stylesheet" th:href="@{/css/plant.css}">
+</head>
+<body class="dashboard-page garden-page plant-page">
+<header class="dashboard-header home-header">
+    <a class="brand" th:href="@{/dashboard}"><span class="brand-mark" aria-hidden="true">G</span><span>GreenNest</span></a>
+    <nav class="home-nav" aria-label="Navigare principală"><a th:href="@{/dashboard}">Acasă</a><a class="active" th:href="@{/gardens}">Grădini</a></nav>
+    <div class="home-account"><span class="account-name" th:text="${accountEmail}">email</span><form th:action="@{/logout}" method="post"><button class="logout-button" type="submit">Ieși din cont</button></form></div>
+</header>
+<main class="garden-main">
+    <a class="garden-back-link" th:href="@{/gardens}">← Înapoi la grădini</a>
+    <section class="garden-heading">
+        <div><p class="eyebrow" th:text="${garden.location}">Locația grădinii</p><h1 th:text="${garden.name}">Grădina mea</h1><p class="garden-intro">Plantele tale, organizate într-un singur loc.</p></div>
+        <a class="garden-primary-button" th:href="@{/gardens/{gardenId}/plants/new(gardenId=${garden.id})}"><span aria-hidden="true">＋</span> Adaugă o plantă</a>
+    </section>
+    <section th:if="${#lists.isEmpty(plants)}" class="garden-empty">
+        <div class="empty-illustration" aria-hidden="true"><span>❋</span></div><p class="eyebrow">Primul pas</p><h2>Adaugă prima plantă</h2>
+        <p>Înregistrează-i specia, locul și starea. Fotografia este opțională.</p>
+        <a class="garden-primary-button" th:href="@{/gardens/{gardenId}/plants/new(gardenId=${garden.id})}">Adaugă o plantă</a>
+    </section>
+    <section th:unless="${#lists.isEmpty(plants)}" class="plant-grid" aria-label="Lista plantelor">
+        <article class="plant-card" th:each="plant : ${plants}">
+            <a class="plant-card-photo" th:href="@{/gardens/{gardenId}/plants/{plantId}(gardenId=${garden.id},plantId=${plant.id})}" th:if="${plant.hasPhoto()}">
+                <img th:src="@{/gardens/{gardenId}/plants/{plantId}/photo(gardenId=${garden.id},plantId=${plant.id})}" th:alt="'Fotografie: ' + ${plant.name}">
+            </a>
+            <div class="plant-card-photo plant-photo-placeholder" th:unless="${plant.hasPhoto()}" aria-hidden="true">❋</div>
+            <div class="plant-card-content">
+                <div class="plant-card-heading"><span class="plant-status" th:classappend="' status-' + ${#strings.toLowerCase(plant.healthStatus.name())}" th:text="${plant.healthStatus.displayName}">Sănătoasă</span></div>
+                <h2><a th:href="@{/gardens/{gardenId}/plants/{plantId}(gardenId=${garden.id},plantId=${plant.id})}" th:text="${plant.name}">Plantă</a></h2>
+                <p class="plant-species" th:text="${plant.species}">Specie</p>
+                <p class="plant-location"><span aria-hidden="true">⌖</span> <span th:text="${plant.location}">Loc</span></p>
+                <a class="plant-details-link" th:href="@{/gardens/{gardenId}/plants/{plantId}(gardenId=${garden.id},plantId=${plant.id})}">Vezi detalii <span aria-hidden="true">→</span></a>
+            </div>
+        </article>
+    </section>
+</main>
+<footer class="home-footer"><span>GreenNest</span><span>Un pic de grijă, în fiecare zi.</span></footer>
+</body>
+</html>

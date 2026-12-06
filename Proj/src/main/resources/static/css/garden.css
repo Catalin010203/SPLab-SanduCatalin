@@ -47,3 +47,6 @@
 .garden-cancel-link:hover{text-decoration:underline}
 @media(max-width:850px){.garden-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.garden-main{width:min(100% - 28px,1120px);padding-top:32px}.garden-heading{align-items:flex-start;flex-direction:column}.garden-grid{grid-template-columns:1fr}.garden-card{min-height:225px}.garden-empty{min-height:310px;padding:24px}.garden-form-actions{justify-content:space-between}.garden-form-actions .garden-primary-button{padding:0 13px;font-size:13px}}
+.garden-actions{gap:8px}
+.garden-plants-link{color:#376d48;font-size:12px;font-weight:700;text-decoration:none}
+.garden-plants-link:hover{text-decoration:underline}
