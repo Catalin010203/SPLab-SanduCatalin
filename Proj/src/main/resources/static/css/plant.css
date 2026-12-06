@@ -39,3 +39,7 @@
 .plant-delete-button:hover{text-decoration:underline}
 @media(max-width:850px){.plant-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.plant-grid{grid-template-columns:1fr}.plant-card-photo{height:215px}.plant-detail-card{grid-template-columns:1fr}.plant-detail-photo,.plant-detail-photo img{min-height:280px;max-height:350px}.plant-detail-content{padding:24px}.plant-detail-actions{align-items:flex-start;flex-direction:column}}
+
+.garden-secondary-button{display:inline-flex;min-height:47px;align-items:center;justify-content:center;padding:0 18px;border:1px solid #cbd9ce;border-radius:10px;background:#fff;color:#20583c;font:inherit;font-size:14px;font-weight:700;text-decoration:none;transition:background .15s,transform .15s}
+.garden-secondary-button:hover{transform:translateY(-1px);background:#f3f8f3}
+

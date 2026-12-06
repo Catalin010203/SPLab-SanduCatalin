@@ -26,7 +26,8 @@
                 <div><dt>Plantată sau cumpărată la</dt><dd th:text="${plant.plantedOrPurchasedOn}">Data</dd></div>
             </dl>
             <div class="plant-detail-actions">
-                <a class="garden-primary-button" th:href="@{/gardens/{gardenId}/plants/{plantId}/edit(gardenId=${garden.id},plantId=${plant.id})}">Editează planta</a>
+                <a class="garden-primary-button" th:href="@{/gardens/{gardenId}/plants/{plantId}/care(gardenId=${garden.id},plantId=${plant.id})}">Planifică îngrijirea</a>
+                <a class="garden-secondary-button" th:href="@{/gardens/{gardenId}/plants/{plantId}/edit(gardenId=${garden.id},plantId=${plant.id})}">Editează planta</a>
                 <form th:action="@{/gardens/{gardenId}/plants/{plantId}/delete(gardenId=${garden.id},plantId=${plant.id})}" method="post"><button class="plant-delete-button" type="submit">Șterge planta</button></form>
             </div>
         </div>
@@ -34,3 +35,4 @@
 </main>
 </body>
 </html>
+

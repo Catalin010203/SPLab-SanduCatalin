@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="'Îngrijire pentru ' + ${plant.name} + ' | GreenNest'">Îngrijirea plantei | GreenNest</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}"><link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/garden.css}"><link rel="stylesheet" th:href="@{/css/care.css}">
+</head>
+<body class="dashboard-page garden-page care-page">
+<header class="dashboard-header home-header">
+    <a class="brand" th:href="@{/dashboard}"><span class="brand-mark" aria-hidden="true">G</span><span>GreenNest</span></a>
+    <nav class="home-nav" aria-label="Navigare principală"><a th:href="@{/dashboard}">Acasă</a><a class="active" th:href="@{/gardens}">Grădini</a></nav>
+    <div class="home-account"><span class="account-name" th:text="${accountEmail}">email</span><form th:action="@{/logout}" method="post"><button class="logout-button" type="submit">Ieși din cont</button></form></div>
+</header>
+<main class="garden-main care-main">
+    <a class="garden-back-link" th:href="@{/gardens/{gardenId}/plants/{plantId}(gardenId=${garden.id},plantId=${plant.id})}">← Înapoi la detaliile plantei</a>
+    <section class="care-intro"><p class="eyebrow" th:text="${garden.name}">Grădina mea</p><h1>Îngrijirea plantei</h1><p>Planifică activitățile pentru <strong th:text="${plant.name}">planta</strong> și urmărește ce ai făcut.</p></section>
+    <div class="care-layout">
+        <section class="care-panel care-form-panel">
+            <h2>Planifică o activitate</h2>
+            <form class="care-form" th:action="@{/gardens/{gardenId}/plants/{plantId}/care(gardenId=${garden.id},plantId=${plant.id})}" th:object="${form}" method="post">
+                <label for="type">Activitate</label>
+                <select id="type" th:field="*{type}" required><option value="">Alege activitatea</option><option th:each="type : ${activityTypes}" th:value="${type}" th:text="${type.displayName}">Udare</option></select>
+                <small class="field-error" th:errors="*{type}"></small>
+                <label for="plannedAt">Data și ora</label><input id="plannedAt" type="datetime-local" th:field="*{plannedAt}" required>
+                <small class="field-error" th:errors="*{plannedAt}"></small>
+                <label for="notes">Notiță <span>(opțional)</span></label><textarea id="notes" th:field="*{notes}" rows="3" maxlength="500" placeholder="De exemplu: folosește apă la temperatura camerei"></textarea>
+                <small class="field-error" th:errors="*{notes}"></small>
+                <button class="garden-primary-button" type="submit">Salvează activitatea</button>
+            </form>
+        </section>
+        <section class="care-panel" id="upcoming">
+            <div class="care-section-heading"><div><p class="eyebrow">Ce urmează</p><h2>Programate</h2></div><span class="care-count" th:text="${#lists.size(upcomingActivities)}">0</span></div>
+            <p class="care-empty" th:if="${#lists.isEmpty(upcomingActivities)}">Nu ai activități planificate încă.</p>
+            <article class="care-item" th:each="activity : ${upcomingActivities}" th:classappend="${activity.overdue} ? ' is-overdue' : ''">
+                <div class="care-item-main"><span class="care-type" th:text="${activity.typeLabel}">Udare</span><time th:text="${activity.plannedAtLabel}">data</time><p th:if="${activity.notes != null}" th:text="${activity.notes}">Notiță</p><span class="care-overdue" th:if="${activity.overdue}">Activitate întârziată</span></div>
+                <div class="care-item-actions">
+                    <form th:action="@{/gardens/{gardenId}/plants/{plantId}/care/{activityId}/complete(gardenId=${garden.id},plantId=${plant.id},activityId=${activity.id})}" method="post"><button class="care-done-button" type="submit">Marchează făcută</button></form>
+                    <form th:action="@{/gardens/{gardenId}/plants/{plantId}/care/{activityId}/delete(gardenId=${garden.id},plantId=${plant.id},activityId=${activity.id})}" method="post"><button class="care-delete-button" type="submit" aria-label="Șterge activitatea">Șterge</button></form>
+                </div>
+            </article>
+        </section>
+    </div>
+    <section class="care-panel care-history" id="history">
+        <div class="care-section-heading"><div><p class="eyebrow">Activități încheiate</p><h2>Istoric</h2></div><span class="care-count" th:text="${#lists.size(historyActivities)}">0</span></div>
+        <p class="care-empty" th:if="${#lists.isEmpty(historyActivities)}">Activitățile marcate ca făcute vor apărea aici.</p>
+        <article class="care-item history-item" th:each="activity : ${historyActivities}">
+            <div class="care-item-main"><span class="care-type" th:text="${activity.typeLabel}">Udare</span><time th:text="${activity.plannedAtLabel}">data</time><p th:if="${activity.notes != null}" th:text="${activity.notes}">Notiță</p><small th:text="'Finalizată ' + ${activity.completedAtLabel}">Finalizată</small></div>
+            <form th:action="@{/gardens/{gardenId}/plants/{plantId}/care/{activityId}/delete(gardenId=${garden.id},plantId=${plant.id},activityId=${activity.id})}" method="post"><button class="care-delete-button" type="submit">Șterge din istoric</button></form>
+        </article>
+    </section>
+</main>
+</body>
+</html>

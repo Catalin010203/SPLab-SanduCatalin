@@ -1,0 +1,33 @@
+.care-main { max-width: 1080px; }
+.care-intro { margin: 24px 0 30px; }
+.care-intro h1 { margin: 5px 0 8px; }
+.care-intro > p:last-child { color: #64746a; }
+.care-layout { display: grid; grid-template-columns: minmax(260px, .75fr) minmax(0, 1.25fr); gap: 22px; align-items: start; }
+.care-panel { background: #fff; border: 1px solid #e4ebe3; border-radius: 20px; padding: 24px; box-shadow: 0 12px 32px #24452b0b; }
+.care-panel h2 { margin: 0; font-size: 1.25rem; }
+.care-form { display: grid; gap: 10px; margin-top: 20px; }
+.care-form label { color: #34493b; font-weight: 650; margin-top: 5px; }
+.care-form label span { color: #829087; font-weight: 400; }
+.care-form input, .care-form select, .care-form textarea { width: 100%; box-sizing: border-box; border: 1px solid #d6e0d6; border-radius: 10px; padding: 11px 12px; font: inherit; color: #28382d; background: #fff; }
+.care-form textarea { resize: vertical; }
+.care-form .garden-primary-button { justify-self: start; margin-top: 8px; }
+.field-error { color: #ad4139; min-height: 0; }
+.care-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+.care-section-heading .eyebrow { margin: 0 0 4px; }
+.care-count { display: grid; place-items: center; min-width: 32px; height: 32px; border-radius: 50%; color: #2f6848; background: #eaf3e9; font-weight: 700; }
+.care-empty { color: #77847a; background: #f7faf6; border-radius: 12px; padding: 18px; }
+.care-item { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid #edf1ec; }
+.care-item:first-of-type { border-top: 0; }
+.care-item-main { display: grid; gap: 5px; }
+.care-type { color: #2f6848; font-weight: 750; }
+.care-item time, .care-item small { color: #65756a; }
+.care-item p { margin: 2px 0; color: #46564b; overflow-wrap: anywhere; }
+.care-item-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.care-done-button, .care-delete-button { border: 0; border-radius: 9px; padding: 9px 12px; font: inherit; font-weight: 650; cursor: pointer; }
+.care-done-button { background: #e8f3e8; color: #2f6848; }
+.care-delete-button { background: #fff0ed; color: #a44f43; }
+.care-item.is-overdue { border-left: 3px solid #d79456; padding-left: 14px; }
+.care-overdue { color: #a5652d; font-size: .88rem; }
+.care-history { margin-top: 22px; }
+.history-item { align-items: flex-start; }
+@media (max-width: 760px) { .care-layout { grid-template-columns: 1fr; } .care-panel { padding: 19px; } .care-item { align-items: flex-start; flex-direction: column; } .care-item-actions { justify-content: flex-start; } }

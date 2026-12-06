@@ -1,6 +1,7 @@
 package com.example.greennest.plant.entity;
 
 import com.example.greennest.garden.entity.Garden;
+import com.example.greennest.care.entity.CareActivity;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 
@@ -32,6 +33,9 @@ public class Plant {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "garden_id", nullable = false)
     private Garden garden;
+
+    @OneToMany(mappedBy = "plant", cascade = CascadeType.REMOVE, orphanRemoval = true)
+    private java.util.List<CareActivity> careActivities = new java.util.ArrayList<>();
 
     protected Plant() {}
 
@@ -66,3 +70,4 @@ public class Plant {
     public String getPhotoFilename() { return photoFilename; }
     public Garden getGarden() { return garden; }
 }
+
