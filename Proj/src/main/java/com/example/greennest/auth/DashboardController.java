@@ -1,5 +1,6 @@
 package com.example.greennest.auth;
 
+import com.example.greennest.care.service.CareActivityService;
 import com.example.greennest.user.User;
 import com.example.greennest.user.UserRepository;
 import org.springframework.security.core.Authentication;
@@ -10,9 +11,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class DashboardController {
     private final UserRepository userRepository;
+    private final CareActivityService careActivityService;
 
-    public DashboardController(UserRepository userRepository) {
+    public DashboardController(UserRepository userRepository, CareActivityService careActivityService) {
         this.userRepository = userRepository;
+        this.careActivityService = careActivityService;
     }
 
     @GetMapping("/dashboard")
@@ -23,6 +26,7 @@ public class DashboardController {
                 ));
         model.addAttribute("name", user.getName());
         model.addAttribute("email", user.getEmail());
+        model.addAttribute("upcomingActivities", careActivityService.findNextForUser(user.getEmail()));
         return "dashboard";
     }
 

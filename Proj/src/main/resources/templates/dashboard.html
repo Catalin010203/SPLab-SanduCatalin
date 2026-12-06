@@ -23,11 +23,22 @@
         <div class="feature-grid">
             <article class="feature-card garden-feature"><div class="feature-topline"><span class="feature-icon" aria-hidden="true">⌂</span><span class="feature-status">Disponibil</span></div><h3>Grădinile mele</h3><p>Grupează plantele în grădini și organizează-ți spațiile verzi.</p><a class="feature-footer" th:href="@{/gardens}">Deschide grădinile <span aria-hidden="true">↗</span></a></article>
             <article id="plante" class="feature-card plant-feature"><div class="feature-topline"><span class="feature-icon" aria-hidden="true">❋</span><span class="feature-status">Disponibil</span></div><h3>Plantele mele</h3><p>Adaugă plante în grădinile tale și păstrează detaliile lor într-un singur loc.</p><a class="feature-footer" th:href="@{/gardens}">Alege o grădină <span aria-hidden="true">↗</span></a></article>
-            <article id="ingrijire" class="feature-card care-feature"><div class="feature-topline"><span class="feature-icon" aria-hidden="true">◷</span><span class="feature-status">În curând</span></div><h3>Jurnal de îngrijire</h3><p>Planifică udarea și notează activitățile făcute pentru plantele tale.</p><span class="feature-footer">Grija de azi, în jurnalul tău <span aria-hidden="true">↗</span></span></article>
+            <article id="ingrijire" class="feature-card care-feature"><div class="feature-topline"><span class="feature-icon" aria-hidden="true">◷</span><span class="feature-status">Disponibil</span></div><h3>Jurnal de îngrijire</h3><p>Vezi activitățile planificate și istoricul lor pentru fiecare plantă.</p><a class="feature-footer" href="#activitati">Vezi activitățile următoare <span aria-hidden="true">↘</span></a></article>
         </div>
     </section>
-    <section class="home-note" aria-label="Mesaj GreenNest"><span class="note-mark" aria-hidden="true">✿</span><div><h2>Grădina ta crește pas cu pas.</h2><p>Adaugă plante în grădinile tale. În următoarea etapă, vei putea urmări și activitățile de îngrijire.</p></div></section>
+    <section id="activitati" class="home-section upcoming-care-section" aria-labelledby="upcoming-care-title">
+        <div class="section-heading"><div><p class="eyebrow">Planul grădinii tale</p><h2 id="upcoming-care-title">Activități care urmează</h2></div><p class="section-hint">Următoarele activități programate pentru plantele tale.</p></div>
+        <p class="upcoming-care-empty" th:if="${#lists.isEmpty(upcomingActivities)}">Nu ai activități de îngrijire programate. Le poți adăuga din pagina fiecărei plante.</p>
+        <div class="upcoming-care-list" th:unless="${#lists.isEmpty(upcomingActivities)}">
+            <article class="upcoming-care-card" th:each="activity : ${upcomingActivities}" th:classappend="${activity.overdue} ? ' is-overdue' : ''">
+                <div class="upcoming-care-date"><span th:text="${activity.plannedAtLabel}">data</span></div>
+                <div class="upcoming-care-info"><span class="upcoming-care-type" th:text="${activity.typeLabel}">Udare</span><h3 th:text="${activity.plantName}">Planta</h3><p th:text="${activity.gardenName}">Grădina</p><span class="upcoming-care-overdue" th:if="${activity.overdue}">Întârziată</span></div>
+                <a class="upcoming-care-link" th:href="@{/gardens/{gardenId}/plants/{plantId}/care(gardenId=${activity.gardenId},plantId=${activity.plantId})}">Deschide <span aria-hidden="true">→</span></a>
+            </article>
+        </div>
+    </section>    <section class="home-note" aria-label="Mesaj GreenNest"><span class="note-mark" aria-hidden="true">✿</span><div><h2>Grădina ta crește pas cu pas.</h2><p>Adaugă plante în grădinile tale și planifică activitățile care le ajută să crească.</p></div></section>
 </main>
 <footer class="home-footer"><span>GreenNest</span><span>Un pic de grijă, în fiecare zi.</span></footer>
 </body>
 </html>
+

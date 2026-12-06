@@ -11,6 +11,7 @@ import com.example.greennest.plant.repository.PlantRepository;
 import com.example.greennest.user.User;
 import com.example.greennest.user.UserRepository;
 import java.time.LocalDateTime;
+import org.springframework.data.domain.PageRequest;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -48,12 +49,20 @@ public class CareActivityService {
                 .stream().map(CareActivityDto::from).toList();
     }
 
+    @Transactional(readOnly = true)
+    public List<CareActivityDto> findNextForUser(String email) {
+        User owner = findUser(email);
+        return careActivityRepository
+                .findAllByPlant_Garden_Owner_IdAndCompletedAtIsNullOrderByPlannedAtAsc(owner.getId())
+                .stream().limit(5).map(CareActivityDto::from).toList();
+    }
+
     @Transactional
     public void schedule(Long gardenId, Long plantId, CareActivityForm form, String email) {
         User owner = findUser(email);
         Plant plant = findOwnedPlant(gardenId, plantId, owner);
-        String notes = normalizeNotes(form.getNotes());
-        careActivityRepository.save(new CareActivity(form.getType(), form.getPlannedAt(), notes, plant));
+        careActivityRepository.save(new CareActivity(form.getType(), form.getPlannedAt(),
+                normalizeNotes(form.getNotes()), plant));
     }
 
     @Transactional(readOnly = true)
@@ -104,3 +113,8 @@ public class CareActivityService {
         return notes == null || notes.isBlank() ? null : notes.trim();
     }
 }
+
+
+
+
+

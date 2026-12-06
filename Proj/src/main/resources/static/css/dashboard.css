@@ -54,3 +54,16 @@
 @media(max-width:560px){.home-main{width:min(100% - 28px,1120px)}.home-header{gap:12px}.home-account{gap:8px}.account-name{max-width:92px;font-size:12px}.home-account .logout-button{padding:8px 10px;font-size:12px}.home-nav{justify-content:flex-start}.home-hero{min-height:300px;align-items:flex-start;margin:18px 0 42px;padding:34px 24px}.hero-copy{max-width:100%}.home-hero .hero-copy>p:not(.eyebrow){max-width:290px;font-size:14px}.hero-illustration{right:-53px;opacity:.27;transform:scale(.78)}.sparkle-one{right:20%;top:26px}.section-heading{align-items:flex-start;flex-direction:column;gap:8px}.section-hint{max-width:none}.feature-grid{grid-template-columns:1fr}.feature-card,.feature-card:last-child{grid-column:auto;min-height:215px}.home-note{align-items:flex-start;padding:18px}.home-footer{flex-direction:column;gap:5px}}
 .feature-footer{color:#477451;text-decoration:none}
 .feature-footer:hover{color:#20583c;text-decoration:underline}
+
+.upcoming-care-section { scroll-margin-top: 96px; }
+.upcoming-care-empty { padding: 22px; border: 1px dashed #cbd9ce; border-radius: 16px; color: #64746a; background: #fff; }
+.upcoming-care-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.upcoming-care-card { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; padding: 18px; border: 1px solid #e4ebe3; border-radius: 16px; background: #fff; box-shadow: 0 10px 24px #24452b0a; }
+.upcoming-care-date { grid-column: 1 / -1; color: #65756a; font-size: .9rem; font-weight: 650; }
+.upcoming-care-info h3 { margin: 4px 0; color: #28382d; }
+.upcoming-care-info p { margin: 0; color: #758178; font-size: .9rem; }
+.upcoming-care-type { color: #2f6848; font-size: .88rem; font-weight: 700; }
+.upcoming-care-link { grid-column: 2; justify-self: start; color: #20583c; font-weight: 700; text-decoration: none; }
+.upcoming-care-link:hover { text-decoration: underline; }
+.upcoming-care-card.is-overdue { border-left: 4px solid #d79456; }
+.upcoming-care-overdue { display: inline-block; margin-top: 5px; color: #a5652d; font-size: .85rem; font-weight: 700; }

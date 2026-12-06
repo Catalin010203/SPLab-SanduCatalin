@@ -12,6 +12,8 @@ public interface CareActivityRepository extends JpaRepository<CareActivity, Long
     List<CareActivity> findAllByPlant_IdAndPlant_Garden_Owner_IdAndCompletedAtIsNotNullOrderByCompletedAtDesc(
             Long plantId, Long ownerId);
 
+    List<CareActivity> findAllByPlant_Garden_Owner_IdAndCompletedAtIsNullOrderByPlannedAtAsc(Long ownerId);
+
     Optional<CareActivity> findByIdAndPlant_IdAndPlant_Garden_Owner_Id(
             Long activityId, Long plantId, Long ownerId);
 }
