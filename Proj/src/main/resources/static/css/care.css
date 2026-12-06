@@ -31,3 +31,11 @@
 .care-history { margin-top: 22px; }
 .history-item { align-items: flex-start; }
 @media (max-width: 760px) { .care-layout { grid-template-columns: 1fr; } .care-panel { padding: 19px; } .care-item { align-items: flex-start; flex-direction: column; } .care-item-actions { justify-content: flex-start; } }
+
+.care-edit-link{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid #d6e0d6;border-radius:9px;background:#fff;color:#2f6848;font-weight:650;text-decoration:none}
+.care-edit-link:hover{background:#f3f8f3}
+.care-edit-main .care-form-panel{max-width:620px}
+.care-edit-actions{display:flex;align-items:center;gap:18px;margin-top:8px}
+.care-cancel-link{color:#607268;font-weight:650;text-decoration:none}
+.care-cancel-link:hover{text-decoration:underline}
+

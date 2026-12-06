@@ -1,6 +1,7 @@
 package com.example.greennest.care.service;
 
 import com.example.greennest.care.dto.CareActivityDto;
+import com.example.greennest.care.dto.CareActivityEditForm;
 import com.example.greennest.care.dto.CareActivityForm;
 import com.example.greennest.care.entity.CareActivity;
 import com.example.greennest.care.repository.CareActivityRepository;
@@ -51,9 +52,22 @@ public class CareActivityService {
     public void schedule(Long gardenId, Long plantId, CareActivityForm form, String email) {
         User owner = findUser(email);
         Plant plant = findOwnedPlant(gardenId, plantId, owner);
-        String notes = form.getNotes() == null || form.getNotes().isBlank()
-                ? null : form.getNotes().trim();
+        String notes = normalizeNotes(form.getNotes());
         careActivityRepository.save(new CareActivity(form.getType(), form.getPlannedAt(), notes, plant));
+    }
+
+    @Transactional(readOnly = true)
+    public CareActivityDto findForEdit(Long gardenId, Long plantId, Long activityId, String email) {
+        User owner = findUser(email);
+        return CareActivityDto.from(findOwnedActivity(gardenId, plantId, activityId, owner));
+    }
+
+    @Transactional
+    public void update(Long gardenId, Long plantId, Long activityId,
+                       CareActivityEditForm form, String email) {
+        User owner = findUser(email);
+        CareActivity activity = findOwnedActivity(gardenId, plantId, activityId, owner);
+        activity.updateDetails(form.getType(), form.getPlannedAt(), normalizeNotes(form.getNotes()));
     }
 
     @Transactional
@@ -84,5 +98,9 @@ public class CareActivityService {
         return careActivityRepository.findByIdAndPlant_IdAndPlant_Garden_Owner_Id(
                         activityId, plantId, owner.getId())
                 .orElseThrow(PlantNotFoundException::new);
+    }
+
+    private String normalizeNotes(String notes) {
+        return notes == null || notes.isBlank() ? null : notes.trim();
     }
 }

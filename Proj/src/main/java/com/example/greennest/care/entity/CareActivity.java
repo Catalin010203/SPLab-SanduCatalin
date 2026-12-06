@@ -39,6 +39,12 @@ public class CareActivity {
         this.plant = plant;
     }
 
+    public void updateDetails(CareActivityType type, LocalDateTime plannedAt, String notes) {
+        this.type = type;
+        this.plannedAt = plannedAt;
+        this.notes = notes;
+    }
+
     public void markCompleted(LocalDateTime completedAt) {
         if (this.completedAt == null) this.completedAt = completedAt;
     }
@@ -47,6 +53,8 @@ public class CareActivity {
     public CareActivityType getType() { return type; }
     public LocalDateTime getPlannedAt() { return plannedAt; }
     public LocalDateTime getCompletedAt() { return completedAt; }
+    public boolean isCompleted() { return completedAt != null; }
     public String getNotes() { return notes; }
     public Plant getPlant() { return plant; }
 }
+

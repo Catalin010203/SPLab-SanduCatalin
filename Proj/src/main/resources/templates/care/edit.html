@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Editează activitatea | GreenNest</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}"><link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/garden.css}"><link rel="stylesheet" th:href="@{/css/care.css}">
+</head>
+<body class="dashboard-page garden-page care-page">
+<header class="dashboard-header home-header">
+    <a class="brand" th:href="@{/dashboard}"><span class="brand-mark" aria-hidden="true">G</span><span>GreenNest</span></a>
+    <nav class="home-nav" aria-label="Navigare principală"><a th:href="@{/dashboard}">Acasă</a><a class="active" th:href="@{/gardens}">Grădini</a></nav>
+    <div class="home-account"><span class="account-name" th:text="${accountEmail}">email</span><form th:action="@{/logout}" method="post"><button class="logout-button" type="submit">Ieși din cont</button></form></div>
+</header>
+<main class="garden-main care-main care-edit-main">
+    <a class="garden-back-link" th:href="@{/gardens/{gardenId}/plants/{plantId}/care(gardenId=${garden.id},plantId=${plant.id})}">← Înapoi la activități</a>
+    <section class="care-intro"><p class="eyebrow" th:text="${plant.name}">Planta</p><h1>Editează activitatea</h1><p>Modifică tipul, data, ora sau notița activității.</p></section>
+    <section class="care-panel care-form-panel">
+        <form class="care-form" th:action="@{/gardens/{gardenId}/plants/{plantId}/care/{activityId}/edit(gardenId=${garden.id},plantId=${plant.id},activityId=${activity.id})}" th:object="${form}" method="post">
+            <label for="type">Activitate</label>
+            <select id="type" th:field="*{type}" required><option value="">Alege activitatea</option><option th:each="type : ${activityTypes}" th:value="${type}" th:text="${type.displayName}">Udare</option></select>
+            <small class="field-error" th:errors="*{type}"></small>
+            <label for="plannedAt">Data și ora</label><input id="plannedAt" type="datetime-local" th:field="*{plannedAt}" required>
+            <small class="field-error" th:errors="*{plannedAt}"></small>
+            <label for="notes">Notiță <span>(opțional)</span></label><textarea id="notes" th:field="*{notes}" rows="3" maxlength="500"></textarea>
+            <small class="field-error" th:errors="*{notes}"></small>
+            <div class="care-edit-actions"><button class="garden-primary-button" type="submit">Salvează modificările</button><a class="care-cancel-link" th:href="@{/gardens/{gardenId}/plants/{plantId}/care(gardenId=${garden.id},plantId=${plant.id})}">Anulează</a></div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

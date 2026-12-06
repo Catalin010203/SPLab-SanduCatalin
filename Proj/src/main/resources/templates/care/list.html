@@ -35,6 +35,7 @@
             <article class="care-item" th:each="activity : ${upcomingActivities}" th:classappend="${activity.overdue} ? ' is-overdue' : ''">
                 <div class="care-item-main"><span class="care-type" th:text="${activity.typeLabel}">Udare</span><time th:text="${activity.plannedAtLabel}">data</time><p th:if="${activity.notes != null}" th:text="${activity.notes}">Notiță</p><span class="care-overdue" th:if="${activity.overdue}">Activitate întârziată</span></div>
                 <div class="care-item-actions">
+                    <a class="care-edit-link" th:href="@{/gardens/{gardenId}/plants/{plantId}/care/{activityId}/edit(gardenId=${garden.id},plantId=${plant.id},activityId=${activity.id})}">Editează</a>
                     <form th:action="@{/gardens/{gardenId}/plants/{plantId}/care/{activityId}/complete(gardenId=${garden.id},plantId=${plant.id},activityId=${activity.id})}" method="post"><button class="care-done-button" type="submit">Marchează făcută</button></form>
                     <form th:action="@{/gardens/{gardenId}/plants/{plantId}/care/{activityId}/delete(gardenId=${garden.id},plantId=${plant.id},activityId=${activity.id})}" method="post"><button class="care-delete-button" type="submit" aria-label="Șterge activitatea">Șterge</button></form>
                 </div>
@@ -46,9 +47,10 @@
         <p class="care-empty" th:if="${#lists.isEmpty(historyActivities)}">Activitățile marcate ca făcute vor apărea aici.</p>
         <article class="care-item history-item" th:each="activity : ${historyActivities}">
             <div class="care-item-main"><span class="care-type" th:text="${activity.typeLabel}">Udare</span><time th:text="${activity.plannedAtLabel}">data</time><p th:if="${activity.notes != null}" th:text="${activity.notes}">Notiță</p><small th:text="'Finalizată ' + ${activity.completedAtLabel}">Finalizată</small></div>
-            <form th:action="@{/gardens/{gardenId}/plants/{plantId}/care/{activityId}/delete(gardenId=${garden.id},plantId=${plant.id},activityId=${activity.id})}" method="post"><button class="care-delete-button" type="submit">Șterge din istoric</button></form>
+            <div class="care-item-actions"><a class="care-edit-link" th:href="@{/gardens/{gardenId}/plants/{plantId}/care/{activityId}/edit(gardenId=${garden.id},plantId=${plant.id},activityId=${activity.id})}">Editează</a><form th:action="@{/gardens/{gardenId}/plants/{plantId}/care/{activityId}/delete(gardenId=${garden.id},plantId=${plant.id},activityId=${activity.id})}" method="post"><button class="care-delete-button" type="submit">Șterge din istoric</button></form></div>
         </article>
     </section>
 </main>
 </body>
 </html>
+
